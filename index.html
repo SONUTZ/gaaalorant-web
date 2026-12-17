@@ -31,6 +31,70 @@
 .object b{inset:0;background:linear-gradient(90deg,#67913a44 1px,transparent 1px),linear-gradient(#67913a44 1px,transparent 1px),#273628;background-size:16% 16%;border:2px solid var(--glow);box-shadow:10px 12px 0 #151d1f,11px 14px 0 var(--glow)}
 .object i{width:22%;height:25%;background:#a1c36b;border:2px solid var(--accent);box-shadow:7px 8px 0 #506633;transform:translateZ(20px)}.object i:nth-of-type(1){top:12%;left:12%;width:40%}.object i:nth-of-type(2){top:18%;right:12%;height:37%}.object i:nth-of-type(3){bottom:16%;left:18%;height:31%}.object i:nth-of-type(4){bottom:13%;right:13%;height:18%}.object i:nth-of-type(5){width:12%;height:12%;top:47%;left:45%;border-radius:50%;background:#ecfcaf;box-shadow:0 0 27px var(--accent);transform:translateZ(35px)}
 
+  /* Fondo editorial de la portada */
+.cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background: #111a25;
+}
+.cover-image,
+.cover::before {
+  position: absolute;
+  inset: 0;
+}
+.cover-image {
+  z-index: -2;
+}
+.cover-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center var(--cover-focus, 52%);
+}
+.cover::before {
+  z-index: -1;
+  content: "";
+  background: linear-gradient(90deg, rgba(6, 12, 22, .94) 0%, rgba(6, 12, 22, .83) 31%, rgba(6, 12, 22, .40) 60%, rgba(6, 12, 22, .12) 100%);
+}
+.cover .hero {
+  padding-block: clamp(44px, 6vw, 85px);
+}
+.cover .topic,
+.cover .hero p {
+  color: #f0f5fb;
+}
+.cover .cta {
+  color: #101928;
+  background: #fff;
+  border-color: #fff;
+}
+.cover .cta:focus-visible {
+  outline-color: #fff;
+}
+.cover .stage {
+  border-color: rgba(255, 255, 255, .58);
+  background: radial-gradient(ellipse at 48% 45%, color-mix(in srgb, var(--glow) 30%, transparent), transparent 70%), rgba(11, 20, 33, .25);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, .22);
+}
+.cover + .read {
+  margin-top: 16px;
+  border-top: 0;
+}
+@media (max-width: 720px) {
+  .cover-image img {
+    object-position: var(--cover-mobile-focus, 58%) center;
+  }
+  .cover::before {
+    background: linear-gradient(180deg, rgba(6, 12, 22, .94) 0%, rgba(6, 12, 22, .85) 36%, rgba(6, 12, 22, .24) 74%, rgba(6, 12, 22, .42) 100%);
+  }
+  .cover .stage {
+    max-height: 290px;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -41,8 +105,13 @@
       <nav aria-label="Principal"><a href="#lecturas">Lecturas</a><a href="https://gaaalorant.blogspot.com/">Blog original ↗</a></nav>
     </div>
   </header>
-  <main id="contenido" class="shell">
-    <section class="hero" aria-labelledby="portada">
+  <main id="contenido">
+    <div class="cover" style="--cover-focus:48%;--cover-mobile-focus:63%">
+      <picture class="cover-image" aria-hidden="true">
+        <source media="(max-width: 720px)" srcset="./fondo-movil.webp">
+        <img src="./fondo-escritorio.webp" alt="" width="1440" height="960" fetchpriority="high">
+      </picture>
+    <section class="hero shell" aria-labelledby="portada">
       <div>
         <div class="topic">Gaming y esports</div>
         <h1 id="portada">Del mapa a la jugada</h1>
@@ -53,7 +122,8 @@
         <div class="floor"></div><div class="object"><b></b><i></i><i></i><i></i><i></i><i></i></div>
       </div>
     </section>
-    <section id="lecturas" class="read" aria-labelledby="titulo-lecturas">
+    </div>
+    <section id="lecturas" class="read shell" aria-labelledby="titulo-lecturas">
       <h2 id="titulo-lecturas">Lecturas del blog</h2>
       <div class="cards">
         <article class="card">
@@ -78,7 +148,7 @@
         </article>
       </div>
     </section>
-    <section class="guide" aria-labelledby="titulo-guia">
+    <section class="guide shell" aria-labelledby="titulo-guia">
       <h2 id="titulo-guia">Qué mirar al repetir una ronda</h2>
       <p>Revisa desde dónde se obtuvo información, qué espacio quedó sin cubrir y cuándo cambió el ritmo de la ronda. Esas tres preguntas sirven para analizar una partida o una repetición.</p>
     </section>
